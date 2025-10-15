@@ -1,0 +1,161 @@
+.home-container {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.cards-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.card-stack {
+  position: relative;
+  width: 100%;
+  height: 600px;
+}
+
+.swipe-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.user-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.user-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+}
+
+.user-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px;
+  color: white;
+  z-index: 1;
+}
+
+.user-card-content h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.user-bio {
+  font-size: 16px;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.user-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interest-tag {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.action-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dislike-btn {
+  background: white;
+  color: #ff4458;
+}
+
+.dislike-btn:hover:not(:disabled) {
+  background: #ff4458;
+  color: white;
+}
+
+.like-btn {
+  background: white;
+  color: #4caf50;
+}
+
+.like-btn:hover:not(:disabled) {
+  background: #4caf50;
+  color: white;
+}
+
+.no-users {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.no-users h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.no-users p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .card-stack {
+    height: 500px;
+  }
+
+  .user-card-content h2 {
+    font-size: 24px;
+  }
+
+  .action-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+}
